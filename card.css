@@ -12,13 +12,13 @@ body > header {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, 272px);
+  grid-template-columns: repeat(auto-fit, 255px);
   justify-self: normal;
 }
 
 .card-grid-process {
   display: grid;
-  grid-template-columns: repeat(auto-fit, 373px);
+  grid-template-columns: repeat(auto-fit, 355px);
   justify-self: normal;
 }
 
@@ -27,16 +27,14 @@ button {
   border:#333;
 }
 
-/* 448x642 */
 .card {
   display: grid;
   width: 250px;
-  height: 350px;
+  height: 342px;
   padding-top: 8px;
   position: relative;
   border-radius: 15px;
   border-style: solid;
-  margin: 1px;
   background-color: #e0c9bc;
 }
 
@@ -124,20 +122,20 @@ button {
   display: grid;
   justify-content: center;
   align-content: center;
-  grid-template-columns: repeat(2, 100px);
+  grid-template-columns: repeat(2, 120px);
   align-self: end;
 }
 
 .engine-container {
   display: grid;
-  margin-bottom: 40px;
+  margin-bottom: 25px;
 }
 
 .engine-container-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-bottom: -32px;
+  margin-bottom: -25px;
 }
 
 .engine-space {
