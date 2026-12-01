@@ -24,10 +24,10 @@ function generateCard(cardData, cardType) {
       effect = cardData[1];
       generateEventCard(name, effect);
       break;
-    case "Grants":
+    case "Contracts":
       effect = cardData[1];
       renown = cardData[2];
-      generateGrantCard(name, effect, renown);
+      generateContractCard(name, effect, renown);
       break;
     case "Processes":
       effect = cardData[1];
@@ -60,6 +60,7 @@ function generateEventCard(name, effect) {
   // insert data from passed variables
   cardName.innerText = name;
   cardEffect.innerText = effect;
+  cardPicture.innerText = "Placeholder";
   
   // append card elements to the card
   const cardContent = document.createElement("div");
@@ -71,13 +72,13 @@ function generateEventCard(name, effect) {
   cardDisplayArea.parentNode.insertBefore(cardContent, cardDisplayArea);
 
   cardContent.setAttribute("class","card");
-  cardPicture.setAttribute("class","event-picture");
+  cardPicture.setAttribute("class","picture event-picture");
   cardName.setAttribute("class","card-name");
   cardEffect.setAttribute("class","card-effect");
 }
 
-function generateGrantCard(name, effect, renown) {
-  // example: 'Grants'!C2:E12
+function generateContractCard(name, effect, renown) {
+  // example: 'Contracts'!C2:E12
 
   // create card elements
   const cardName = document.createElement("div");
@@ -101,7 +102,7 @@ function generateGrantCard(name, effect, renown) {
 
   cardContent.setAttribute("class","card");
   cardName.setAttribute("class","card-name");
-  cardEffect.setAttribute("class","card-effect");
+  cardEffect.setAttribute("class","large-text card-effect");
   cardRenownSymbol.setAttribute("class","renown-gain");
   cardRenownText.setAttribute("class","card-renown-text");
 }
@@ -117,6 +118,7 @@ function generateProcessCard(name, effect) {
   // insert data from passed variables
   cardName.innerText = name;
   cardEffect.innerText = effect;
+  cardPicture.innerText = "Placeholder";
   
   // append card elements to the card
   const cardContent = document.createElement("div");
@@ -131,7 +133,7 @@ function generateProcessCard(name, effect) {
   cardGrid.setAttribute("class", "card-grid-process");
 
   cardContent.setAttribute("class","card process");
-  cardPicture.setAttribute("class","process-picture");
+  cardPicture.setAttribute("class","picture process-picture");
   cardName.setAttribute("class","card-name");
   cardEffect.setAttribute("class","card-effect");
 }
@@ -258,7 +260,7 @@ function generateToolCard(name, effect, eternal, renown) {
 
   cardContent.setAttribute("class","card");
   cardName.setAttribute("class","card-name");
-  cardEffect.setAttribute("class","card-effect");
+  cardEffect.setAttribute("class","large-text card-effect");
   toolCardFooter.setAttribute("class","tool-card-footer");
   cardEternalTag.setAttribute("class","eternal-tag")
   cardRenownSymbol.setAttribute("class","renown-cost");
@@ -268,7 +270,7 @@ function generateToolCard(name, effect, eternal, renown) {
 function convertShorthandToArrayOfElements(shorthand) {
   // Shorthand will be written with the centre element's letter followed by each 
   // position that connects to it clockwise, starting from the top left position. 
-  // Spaces means there is no element to be added.
+  // Dots means there is no element to be added.
 
   const element = document.createElement("div");
   const emptySlot = document.createElement("div");

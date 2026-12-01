@@ -78,6 +78,10 @@ button {
   margin-top: 10px;
 }
 
+.large-text {
+  font-size: 1.4em
+}
+
 .renown-gain {
   height: 80px;
   aspect-ratio: cos(30deg);
